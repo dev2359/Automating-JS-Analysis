@@ -13,7 +13,10 @@ env:
 
 jobs:
   analyze-and-report:
-    runs-on: ubuntu-latest
+    # ubuntu-latest 가 26.04 로 넘어가면서 Playwright 1.58.2 가 chromium 설치를 거부한다
+    # ("Playwright does not support chromium on ubuntu26.04-x64"). 2026-10-06 부터 매일 실패.
+    # Playwright 를 26.04 지원 버전으로 올리기 전까지 마지막으로 통과하던 이미지에 고정한다.
+    runs-on: ubuntu-24.04
     # history/ 디렉토리에 매일 snapshot 을 자동 commit 하려면 contents:write 필요
     permissions:
       contents: write
